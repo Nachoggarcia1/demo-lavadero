@@ -115,10 +115,6 @@ form{display:grid;gap:14px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:480px){.two{grid-template-columns:1fr}}
 label{display:grid;gap:5px;font-weight:500;font-size:15px}
 .in{min-height:52px;border:0;border-radius:10px;background:#fff;color:var(--wet);padding:0 14px;font-size:17px;width:100%}
-.plate{display:block;width:min(100%,290px);border-radius:10px;background:#fff;color:#111;box-shadow:inset 0 0 0 3px #111;overflow:hidden}
-.plate span{display:block;background:#1c3f94;color:#fff;text-align:center;font-weight:700;font-size:12px;line-height:24px}
-.plate input{width:100%;border:0;background:none;text-align:center;font:800 36px/1 "Albert Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;height:62px;color:#111}
-.plate input:focus{outline:none}.plate:focus-within{outline:3px solid var(--foam);outline-offset:3px}
 .msg{min-height:1.5em;font-weight:700;color:var(--foam)}
 
 /* ---------- cierre ---------- */
@@ -208,7 +204,7 @@ footer{padding:20px;text-align:center;font-size:14px;color:var(--soft)}
           <!-- patente -->
           <path d="M352 502 H648 Q660 502 657 514 L644 590 Q642 600 630 600 H370 Q358 600 356 590 L343 514 Q340 502 352 502Z" fill="#000" opacity=".38"/>
           <rect x="378" y="510" width="244" height="80" rx="8" fill="#fbfbf8" stroke="#111" stroke-width="3"/><path d="M380 518 q0-6 6-6 H614 q6 0 6 6 V531 H380Z" fill="#1c3f94"/><text x="500" y="527" text-anchor="middle" font-family="Albert Sans" font-weight="700" font-size="12" fill="#fff" letter-spacing="1">REPÚBLICA ARGENTINA</text>
-          <text id="plateT" x="500" y="575" text-anchor="middle" font-family="Albert Sans" font-weight="800" font-size="39" fill="#111" letter-spacing="1">AF 298 RN</text>
+          <text x="500" y="575" text-anchor="middle" font-family="Albert Sans" font-weight="800" font-size="39" fill="#111" letter-spacing="1">AF 298 RN</text>
           <g id="glint" opacity="0" clip-path="url(#cBody)"><path id="glintP" d="M-260 0 H-90 L-290 760 H-460Z" fill="#fff" opacity=".5" filter="url(#b6)"/></g>
         </svg>
         <canvas id="dirt" aria-hidden="true"></canvas><canvas id="suds" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
@@ -240,7 +236,6 @@ footer{padding:20px;text-align:center;font-size:14px;color:var(--soft)}
   <div class="close">
     <div class="sum" aria-live="polite"><p id="sT"></p><dl><dt>Total</dt><dd id="sP"></dd><dt>Seña</dt><dd id="sS"></dd><dt>Dura</dt><dd id="sD"></dd></dl></div>
     <form id="fm" novalidate>
-      <label for="fplate">Tu patente (opcional)<span class="plate"><span>REPÚBLICA ARGENTINA</span><input id="fplate" maxlength="9" autocomplete="off" placeholder="AF 298 RN"></span></label>
       <div class="two"><label>Nombre<input class="in" id="fname" autocomplete="name" required></label><label>WhatsApp<input class="in" id="fphone" type="tel" inputmode="tel" autocomplete="tel" required></label></div>
       <button class="btn" id="go" type="submit" disabled>Reservar y pagar seña</button>
       <p class="msg" id="msg" role="status"></p>
@@ -520,13 +515,12 @@ pick('rail', 'h', d => {
   sum();
 });
 ['fname', 'fphone'].forEach(id => $(id).addEventListener('input', check));
-$('fplate').addEventListener('input', e => { const v = e.target.value.toUpperCase().replace(/[^A-Z0-9 ]/g, ''); $('plateT').textContent = v.trim() || 'AF 298 RN'; });
 $('fm').addEventListener('submit', async e => {
   e.preventDefault(); if ($('go').disabled) return;
   $('go').disabled = true; $('msg').textContent = 'Reservando…';
   try {
     const t = data.turnos.find(t => t.inicio.slice(11, 16) === sel.h);
-    const r = await api.reservar({ servicios: [svcId(pkg, veh)], recurso: sel.b, inicio: t.inicio, cliente: { nombre: $('fname').value.trim(), telefono: $('fphone').value.replace(/\D/g, '') }, notas: { patente: $('fplate').value.trim().toUpperCase() || null } });
+    const r = await api.reservar({ servicios: [svcId(pkg, veh)], recurso: sel.b, inicio: t.inicio, cliente: { nombre: $('fname').value.trim(), telefono: $('fphone').value.replace(/\D/g, '') } });
     if (r.pagoUrl) { location.href = r.pagoUrl; return; }
     $('msg').textContent = `Box reservado. Código ${r.id}.${CLUB.api ? '' : ' Es una demo: no se cobra nada.'}`;
   } catch (err) {

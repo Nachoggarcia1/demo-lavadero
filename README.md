@@ -9,7 +9,7 @@ En la portada hay un auto sucio con "LAVAME" escrito en la luneta, y lo lavás v
 ## Qué tiene
 
 - Lavado interactivo: pasás espuma, agua y paño con el mouse o el dedo. Si enjuagás sin espuma, la tierra no sale del todo.
-- Color del auto a elección, y la patente que escribís aparece en el auto.
+- Color del auto a elección.
 - Tabla de lavados con precio según el vehículo.
 - Pronóstico real de viento y lluvia para elegir el día (Open-Meteo, gratis solo para uso no comercial).
 - Reserva por box y horario, con seña simulada.
