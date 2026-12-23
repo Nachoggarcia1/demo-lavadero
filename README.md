@@ -2,6 +2,8 @@
 
 En la portada hay un auto que se lava al tocarlo: espuma, agua y brillo.
 
+**[Probala online](https://nachoggarcia1.github.io/demo-lavadero/)**
+
 ![Captura de la página](captura.png)
 
 ## Qué tiene
@@ -11,7 +13,7 @@ En la portada hay un auto que se lava al tocarlo: espuma, agua y brillo.
 
 ## Cómo verla
 
-Descargá el repositorio y abrí `index.html` en el navegador. No hay que instalar nada.
+Entrá a [nachoggarcia1.github.io/demo-lavadero/](https://nachoggarcia1.github.io/demo-lavadero/), o descargá el repositorio y abrí `index.html` en el navegador. No hay que instalar nada.
 
 ## Reservas
 
