@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espuma Lavadero demo</title>
+<meta name="claude:search" content="Landing de muestra para un lavadero de autos de General Roca. Hero con un auto dibujado que se lava al tocarlo: espuma, agua y brillo. Elegís el vehículo y el paquete, el precio cambia solo, y reservás el box con seña. Conectable a una plataforma de reservas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&family=Inter+Tight:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#06203a;--aqua:#19b6e0;--sky:#d9f4fc;--sun:#ffd23f;--ink:#06203a;--soft:#4b6378;--bg:#f2fbfe;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-family:Unbounded,sans-serif;line-height:.98;letter-spacing:-.02em}
+h2{font-size:clamp(34px,5vw,64px);font-weight:900}
+h3{font-size:20px;font-weight:800}
+p{margin:0}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.band{padding-block:clamp(60px,8vw,110px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:16px;background:var(--sun);color:var(--navy);font:800 15px Unbounded,sans-serif;text-decoration:none;border:0;cursor:pointer;box-shadow:0 5px 0 #c99d00}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #c99d00}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+nav{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
+nav .in{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{font:900 20px Unbounded,sans-serif;color:#fff;text-decoration:none}
+.logo span{color:var(--aqua)}
+nav .btn{margin-left:auto;min-height:44px;padding:0 16px;font-size:13px}
+
+/* hero wash */
+.hero{background:var(--navy);color:#fff;padding:clamp(30px,5vw,60px) 0 0;overflow:hidden}
+.hero .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+@media(max-width:760px){.hero .top{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(46px,8vw,112px);font-weight:900}
+.hero h1 em{font-style:normal;color:var(--aqua)}
+.hero .lead{color:#b9d6e6;max-width:36ch;font-size:18px}
+.wash{position:relative;margin-top:clamp(20px,4vw,40px);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wash svg{display:block;width:100%;height:auto}
+.wash .hint{position:absolute;right:6%;top:8%;background:var(--sun);color:var(--navy);font:800 13px Unbounded;padding:8px 14px;border-radius:999px;transform:rotate(3deg);pointer-events:none}
+.dirt{transition:opacity 1.2s ease}
+.clean .dirt{opacity:0}
+.foam circle{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
+.foaming .foam circle{transform:scale(1)}
+.drops line{opacity:0}
+.rinsing .drops line{opacity:1;animation:fall .5s linear infinite}
+@keyframes fall{from{transform:translateY(-40px)}to{transform:translateY(40px)}}
+.shine{opacity:0;transition:opacity .4s}
+.clean .shine{opacity:1;animation:twinkle 1.6s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.25}}
+.steps{display:flex;gap:6px;justify-content:center;padding:14px 0 26px;font:500 14px "Inter Tight";color:#7fa3bb}
+.steps span{padding:6px 12px;border-radius:999px}
+.steps span.on{background:var(--aqua);color:var(--navy);font-weight:700}
+
+/* configurator */
+.cfg .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,48px);align-items:start}
+@media(max-width:900px){.cfg .grid{grid-template-columns:minmax(0,1fr)}}
+.q{margin-top:28px}
+.q > p{font-weight:700;margin-bottom:10px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt{appearance:none;border:2px solid #cde6f0;background:#fff;border-radius:18px;padding:14px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:grid;gap:4px;min-height:44px}
+.opt svg{width:100%;height:46px}
+.opt b{font:800 14px Unbounded}
+.opt span{font-size:14px;color:var(--soft)}
+.opt[aria-pressed=true]{border-color:var(--navy);background:var(--sky)}
+@media(max-width:560px){.opts.pk{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips button{flex:none;min-height:48px;min-width:64px;border-radius:14px;border:2px solid #cde6f0;background:#fff;font:500 15px "Inter Tight";cursor:pointer;padding:0 12px;color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.ticket{position:sticky;top:84px;background:var(--navy);color:#fff;border-radius:26px;padding:26px;display:grid;gap:14px}
+.ticket .total{font:900 clamp(40px,5vw,56px)/1 Unbounded,sans-serif;color:var(--sun)}
+.ticket dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;color:#b9d6e6;font-size:15px}
+.ticket dd{margin:0;color:#fff;font-weight:700;text-align:right}
+.ticket form{display:grid;gap:10px;border-top:1px solid #1d3d5c;padding-top:14px}
+.ticket label{display:grid;gap:4px;font-size:14px;color:#b9d6e6}
+.ticket input{min-height:48px;border-radius:12px;border:0;padding:0 14px;font:16px "Inter Tight"}
+.msg{font-weight:700;color:var(--sun);min-height:1.5em}
+.src{font-size:14px;color:var(--soft);margin-top:10px}
+.extras{background:var(--sky)}
+.xl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:30px}
+.xl div{background:#fff;border-radius:22px;padding:22px}
+.xl p{color:var(--soft);margin-top:6px}
+.visit{background:var(--navy);color:#fff}
+.visit .grid{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end}
+.visit p{color:#b9d6e6}
+footer{padding:24px 0;text-align:center;color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap in"><a class="logo" href="#top">ESPU<span>MA</span></a><a class="btn" href="#turno">Reservar box</a></div></nav>
+<main>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <h1>Dejalo <em>como nuevo</em> sin hacer fila.</h1>
+      <div><p class="lead">Elegís el paquete, reservás el box y llegás a la hora. Mientras, tomate un café.</p><a class="btn" href="#turno" style="margin-top:20px">Reservar turno</a></div>
+    </div>
+    <div class="wash" id="wash" role="button" tabindex="0" aria-label="Lavar el auto">
+      <span class="hint" id="hint">Tocá el auto</span>
+      <svg viewBox="0 0 1000 380" aria-hidden="true">
+        <rect x="0" y="330" width="1000" height="50" fill="#0b2c4d"/>
+        <g class="drops" stroke="#7fd8f2" stroke-width="4" stroke-linecap="round"></g>
+        <g id="car" transform="translate(230 90)">
+          <path d="M40 200 Q30 150 80 140 L170 130 L250 60 Q270 44 300 44 L430 44 Q460 44 480 64 L560 135 L620 145 Q660 152 660 200 L660 225 Q660 240 645 240 L55 240 Q40 240 40 225Z" fill="#e8463b"/>
+          <path d="M270 70 L300 58 L420 58 L445 70 L510 132 L215 132Z" fill="#bfe8f7"/>
+          <path d="M365 58 L360 132" stroke="#e8463b" stroke-width="10"/>
+          <rect x="300" y="150" width="40" height="8" rx="4" fill="#b2302a"/><rect x="470" y="150" width="40" height="8" rx="4" fill="#b2302a"/>
+          <circle cx="160" cy="240" r="46" fill="#14202c"/><circle cx="160" cy="240" r="20" fill="#9fb2c2"/>
+          <circle cx="540" cy="240" r="46" fill="#14202c"/><circle cx="540" cy="240" r="20" fill="#9fb2c2"/>
+          <path d="M620 170 L655 172" stroke="#ffd23f" stroke-width="12" stroke-linecap="round"/>
+          <g class="dirt" fill="#7a5a3a" opacity=".85">
+            <ellipse cx="120" cy="205" rx="40" ry="14"/><ellipse cx="260" cy="215" rx="55" ry="12"/><ellipse cx="430" cy="200" rx="45" ry="16"/><ellipse cx="600" cy="210" rx="35" ry="12"/>
+            <circle cx="190" cy="180" r="9"/><circle cx="350" cy="185" r="7"/><circle cx="520" cy="178" r="10"/><path d="M300 95 q40 20 90 0 l10 30 q-60 15 -110 0z" opacity=".5"/>
+          </g>
+          <g class="shine" fill="#fff">
+            <path d="M330 80 l6 16 l16 6 l-16 6 l-6 16 l-6 -16 l-16 -6 l16 -6z"/><path d="M580 160 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z"/><path d="M120 165 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z"/>
+          </g>
+          <g class="foam" id="foam" fill="#fff"></g>
+        </g>
+      </svg>
+      <div class="steps" aria-live="polite"><span id="st0">Prelavado</span><span id="st1">Espuma</span><span id="st2">Enjuague</span><span id="st3">Brillo</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cfg band" id="turno">
+  <div class="wrap grid">
+    <div>
+      <h2>Armá tu lavado</h2>
+      <div class="q"><p>Tu vehículo</p><div class="opts" id="veh" role="group" aria-label="Vehículo"></div></div>
+      <div class="q"><p>Paquete</p><div class="opts pk" id="pkg" role="group" aria-label="Paquete"></div></div>
+      <div class="q"><p>Día</p><div class="chips" id="days" role="group" aria-label="Día"></div></div>
+      <div class="q"><p>Horario</p><div class="chips" id="slots" role="group" aria-label="Horario" aria-live="polite"></div></div>
+      <p class="src" id="src"></p>
+    </div>
+    <aside class="ticket" aria-live="polite">
+      <h3>Tu turno</h3>
+      <div class="total" id="total">$0</div>
+      <dl><dt>Vehículo</dt><dd id="tV">—</dd><dt>Paquete</dt><dd id="tP">—</dd><dt>Duración</dt><dd id="tD">—</dd><dt>Cuándo</dt><dd id="tW">Elegí un horario</dd><dt>Seña</dt><dd id="tS">—</dd></dl>
+      <form id="fm" novalidate>
+        <label>Nombre<input id="fname" autocomplete="name" required></label>
+        <label>WhatsApp<input id="fphone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+        <label>Patente (opcional)<input id="fplate" autocomplete="off" maxlength="9"></label>
+        <button class="btn" id="go" type="submit" disabled>Reservar y pagar seña</button>
+        <p class="msg" id="msg"></p>
+      </form>
+    </aside>
+  </div>
+</section>
+
+<section class="extras band">
+  <div class="wrap">
+    <h2>Además</h2>
+    <div class="xl">
+      <div><h3>Abono mensual</h3><p>4 lavados exteriores al mes con 20% menos. Ideal si andás por ripio.</p></div>
+      <div><h3>Tapizados</h3><p>Limpieza profunda de asientos y alfombras. Se deja de un día para el otro.</p></div>
+      <div><h3>Flotas y empresas</h3><p>Precio especial para camionetas de trabajo y flotas. Consultá.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="visit band">
+  <div class="wrap grid">
+    <h2>Dirección de muestra, General Roca</h2>
+    <div><p>Lunes a sábado de 9 a 19.</p><a class="btn" href="#turno" style="margin-top:18px">Reservar box</a></div>
+  </div>
+</section>
+</main>
+<footer>Lavadero, precios y datos de muestra.</footer>
+
+<script>
+{
+/* ================= CONFIG ================= */
+const CLUB = {
+  slug: 'espuma-lavadero',
+  api: '', // URL de la API pública. Vacío = modo demo.
+  senaPorcentaje: 20,
+  abre: 9, cierra: 19, paso: 30,
+  boxes: ['b1', 'b2'],
+  vehiculos: [
+    { id: 'auto', nombre: 'Auto', extra: 1 },
+    { id: 'suv', nombre: 'SUV', extra: 1.25 },
+    { id: 'pick', nombre: 'Pickup', extra: 1.4 }
+  ],
+  paquetes: [
+    { id: 'ext', nombre: 'Exterior', txt: 'Prelavado, espuma activa, enjuague y secado', min: 30, precio: 12000 },
+    { id: 'full', nombre: 'Completo', txt: 'Exterior + aspirado, tablero y vidrios', min: 60, precio: 20000 },
+    { id: 'det', nombre: 'Detailing', txt: 'Completo + cera, llantas y plásticos', min: 120, precio: 38000 }
+  ]
+};
+// En la plataforma, cada combinación es un servicio: ej. 'full-suv'
+const svcId = (p, v) => `${p}-${v}`;
+
+/* ================= CONECTOR CON LA PLATAFORMA ================= */
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const precio = (p, v) => Math.round(CLUB.paquetes.find(x => x.id === p).precio * CLUB.vehiculos.find(x => x.id === v).extra / 500) * 500;
+const demo = {
+  disponibilidad(fecha, p, v) {
+    const min = Math.round(CLUB.paquetes.find(x => x.id === p).min * (v === 'auto' ? 1 : 1.25));
+    let s = [...fecha].reduce((a, c) => a * 31 + c.charCodeAt(0), 3) >>> 0;
+    const rnd = () => (s = (s * 1103515245 + 12345) >>> 0) / 2 ** 32;
+    const busy = CLUB.boxes.map(() => [...Array(4)].map(() => { const st = CLUB.abre * 60 + Math.floor(rnd() * 18) * 30; return [st, st + 60]; }));
+    const now = new Date(), today = fecha === ymd(now), nm = now.getHours() * 60 + now.getMinutes(), turnos = [];
+    for (let m = CLUB.abre * 60; m + min <= CLUB.cierra * 60; m += CLUB.paso) {
+      if (today && m <= nm) continue;
+      const rec = CLUB.boxes.filter((b, i) => !busy[i].some(([a, z]) => a < m + min && m < z)).map(id => ({ id, precio: precio(p, v) }));
+      if (rec.length) turnos.push({ inicio: `${fecha}T${pad(Math.floor(m / 60))}:${pad(m % 60)}:00-03:00`, recursos: rec });
+    }
+    return { fecha, minutos: min, turnos };
+  },
+  reservar() { return { id: 'L' + Math.random().toString(36).slice(2, 7).toUpperCase(), estado: 'pendiente_sena' }; }
+};
+const api = {
+  async disponibilidad(fecha, p, v) {
+    if (!CLUB.api) return demo.disponibilidad(fecha, p, v);
+    const r = await fetch(`${CLUB.api}/negocios/${CLUB.slug}/disponibilidad?fecha=${fecha}&servicios=${svcId(p, v)}`);
+    if (!r.ok) throw new Error('disponibilidad'); return r.json();
+  },
+  async reservar(body) {
+    if (!CLUB.api) return demo.reservar(body);
+    const r = await fetch(`${CLUB.api}/negocios/${CLUB.slug}/reservas`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(j.error || 'error'); e.code = r.status; throw e; }
+    return j;
+  }
+};
+
+/* ================= UI ================= */
+const $ = id => document.getElementById(id);
+const money = n => '$' + n.toLocaleString('es-AR');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('src').textContent = CLUB.api ? 'Horarios en vivo.' : 'Horarios de muestra.';
+
+/* lavado del hero */
+{
+  const foam = $('foam'), drops = document.querySelector('.drops'), wash = $('wash');
+  let s = 5; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  foam.innerHTML = [...Array(46)].map(() => `<circle cx="${60 + r() * 580}" cy="${70 + r() * 170}" r="${8 + r() * 18}" style="transition-delay:${(r() * .5).toFixed(2)}s" opacity=".92"/>`).join('');
+  drops.innerHTML = [...Array(40)].map((_, i) => `<line x1="${230 + r() * 660}" y1="${40 + r() * 60}" x2="${230 + r() * 660 - 4}" y2="${60 + r() * 60}" style="animation-delay:${(r() * .5).toFixed(2)}s"/>`).join('');
+  let busy = false, washed = false;
+  const step = n => [0, 1, 2, 3].forEach(i => $('st' + i).classList.toggle('on', i === n));
+  const run = () => {
+    if (busy) return; busy = true; $('hint').hidden = true;
+    wash.classList.remove('clean', 'foaming', 'rinsing');
+    if (reduce) { wash.classList.add('clean'); step(3); busy = false; return; }
+    step(0); wash.classList.add('rinsing');
+    setTimeout(() => { wash.classList.remove('rinsing'); wash.classList.add('foaming'); step(1); }, 900);
+    setTimeout(() => { wash.classList.add('rinsing'); step(2); }, 2300);
+    setTimeout(() => { wash.classList.remove('foaming'); wash.classList.add('clean'); }, 2700);
+    setTimeout(() => { wash.classList.remove('rinsing'); step(3); busy = false; washed = true; }, 3600);
+  };
+  wash.addEventListener('click', run);
+  wash.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); run(); } });
+}
+
+/* configurador */
+const VEH_SVG = {
+  auto: '<svg viewBox="0 0 120 46"><path d="M8 34 Q6 26 16 24 L34 22 L48 10 L80 10 L94 22 L108 25 Q114 27 114 34 L114 38 L8 38Z" fill="currentColor"/><circle cx="32" cy="38" r="7" fill="#06203a"/><circle cx="92" cy="38" r="7" fill="#06203a"/></svg>',
+  suv: '<svg viewBox="0 0 120 46"><path d="M8 36 L8 22 L22 18 L34 6 L92 6 L104 18 L112 20 L114 36Z" fill="currentColor"/><circle cx="32" cy="38" r="8" fill="#06203a"/><circle cx="92" cy="38" r="8" fill="#06203a"/></svg>',
+  pick: '<svg viewBox="0 0 120 46"><path d="M6 36 L6 22 L20 20 L32 6 L62 6 L66 20 L114 20 L114 36Z" fill="currentColor"/><circle cx="28" cy="38" r="8" fill="#06203a"/><circle cx="94" cy="38" r="8" fill="#06203a"/></svg>'
+};
+let veh = 'auto', pkg = 'full', day = 0, sel = null, data = null;
+const days = [...Array(9)].map((_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); return d; }).filter(d => d.getDay() !== 0).slice(0, 7);
+if (new Date().getHours() >= CLUB.cierra - 2 && ymd(days[0]) === ymd(new Date())) day = 1;
+const DN = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+function drawOpts() {
+  $('veh').innerHTML = CLUB.vehiculos.map(v => `<button class="opt" type="button" data-v="${v.id}" aria-pressed="${v.id === veh}" style="color:${v.id === veh ? '#e8463b' : '#9bb4c6'}">${VEH_SVG[v.id]}<b>${v.nombre}</b></button>`).join('');
+  $('pkg').innerHTML = CLUB.paquetes.map(p => `<button class="opt" type="button" data-p="${p.id}" aria-pressed="${p.id === pkg}"><b>${p.nombre}</b><span>${p.txt}</span><span><strong style="color:var(--ink)">${money(precio(p.id, veh))}</strong></span></button>`).join('');
+  $('days').innerHTML = days.map((d, i) => `<button type="button" data-d="${i}" aria-pressed="${i === day}">${ymd(d) === ymd(new Date()) ? 'Hoy' : DN[d.getDay()] + ' ' + d.getDate()}</button>`).join('');
+}
+async function loadSlots() {
+  sel = null; ticket();
+  $('slots').innerHTML = '<span class="src">Cargando…</span>';
+  try { data = await api.disponibilidad(ymd(days[day]), pkg, veh); } catch { $('slots').innerHTML = '<span class="src">No pudimos cargar los horarios.</span>'; return; }
+  $('slots').innerHTML = data.turnos.length ? data.turnos.map((t, i) => `<button type="button" data-s="${i}" aria-pressed="false">${t.inicio.slice(11, 16)}</button>`).join('') : '<span class="src">No hay box libre este día para ese paquete. Probá otro día.</span>';
+}
+function ticket() {
+  const p = CLUB.paquetes.find(x => x.id === pkg), v = CLUB.vehiculos.find(x => x.id === veh), total = sel ? sel.recursos[0].precio : precio(pkg, veh);
+  $('total').textContent = money(total);
+  $('tV').textContent = v.nombre; $('tP').textContent = p.nombre;
+  const min = data?.minutos || p.min; $('tD').textContent = min >= 60 ? `${Math.floor(min / 60)} h${min % 60 ? ' ' + (min % 60) + ' min' : ''}` : `${min} min`;
+  $('tW').textContent = sel ? `${DN[days[day].getDay()]} ${days[day].getDate()}, ${sel.inicio.slice(11, 16)}` : 'Elegí un horario';
+  $('tS').textContent = money(Math.round(total * CLUB.senaPorcentaje / 100));
+  check();
+}
+const check = () => { $('go').disabled = !(sel && $('fname').value.trim() && $('fphone').value.replace(/\D/g, '').length >= 8); };
+$('veh').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; veh = b.dataset.v; drawOpts(); loadSlots(); });
+$('pkg').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; pkg = b.dataset.p; drawOpts(); loadSlots(); });
+$('days').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; day = +b.dataset.d; drawOpts(); loadSlots(); });
+$('slots').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; sel = data.turnos[+b.dataset.s]; $('slots').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); ticket(); });
+['fname', 'fphone'].forEach(id => $(id).addEventListener('input', check));
+$('fm').addEventListener('submit', async e => {
+  e.preventDefault(); if ($('go').disabled) return;
+  $('go').disabled = true; $('msg').textContent = 'Reservando…';
+  try {
+    const r = await api.reservar({ servicios: [svcId(pkg, veh)], recurso: sel.recursos[0].id, inicio: sel.inicio, cliente: { nombre: $('fname').value.trim(), telefono: $('fphone').value.replace(/\D/g, '') }, notas: { patente: $('fplate').value.trim().toUpperCase() || null } });
+    if (r.pagoUrl) { location.href = r.pagoUrl; return; }
+    $('msg').textContent = `Box reservado. Código ${r.id}.${CLUB.api ? '' : ' (demo)'}`;
+  } catch (err) {
+    $('msg').textContent = err.code === 409 ? 'Ese horario se acaba de ocupar. Elegí otro.' : 'No pudimos reservar. Probá de nuevo.';
+    if (err.code === 409) loadSlots(); else check();
+  }
+});
+drawOpts(); loadSlots();
+}
+</script>
+</body>
+</html>
