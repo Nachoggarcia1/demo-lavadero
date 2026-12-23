@@ -1,6 +1,6 @@
 # Espuma: web para un lavadero de autos
 
-En la portada hay un auto que se lava al tocarlo: espuma, agua y brillo.
+En la portada hay un auto sucio con "LAVAME" escrito en la luneta, y lo lavás vos.
 
 **[Probala online](https://nachoggarcia1.github.io/demo-lavadero/)**
 
@@ -8,8 +8,11 @@ En la portada hay un auto que se lava al tocarlo: espuma, agua y brillo.
 
 ## Qué tiene
 
-- Precio que cambia según el vehículo y el paquete.
-- Reserva del box por día y horario, con seña simulada.
+- Lavado interactivo: pasás espuma, agua y paño con el mouse o el dedo. Si enjuagás sin espuma, la tierra no sale del todo.
+- Color del auto a elección, y la patente que escribís aparece en el auto.
+- Tabla de lavados con precio según el vehículo.
+- Pronóstico real de viento y lluvia para elegir el día (Open-Meteo, gratis solo para uso no comercial).
+- Reserva por box y horario, con seña simulada.
 
 ## Cómo verla
 
